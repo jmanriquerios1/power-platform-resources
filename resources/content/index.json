@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T12:02:31.119Z",
+  "generatedAt": "2026-12-10T00:04:55.304Z",
   "blog": [
     {
       "title": "El mejor prompt no es una frase. Es un buen requerimiento",
@@ -172,12 +172,28 @@
       "source": "videos/2025-04-21-tjSrNMSIsWM.md"
     },
     {
+      "title": "Actions Copilot",
+      "url": "https://www.youtube.com/watch?v=dCP5OakqnSI",
+      "date": "2025-04-07",
+      "summary": "Puede delegar tareas como el seguimiento de las entregas y la solicitud de actualizaciones a Copilot. Cuando usa Acciones de Microsoft 365 Copilot, Copilot puede controlar tareas en segundo plano, lo que le permite centrarse en otras cosas. Con Copilot Actions, puedes usar plantillas prediseñadas o crear tus propias acciones para ayudarte a ponerte al día con las cosas que has pasado por alto y recopilar información de tus colegas.",
+      "slug": "2025-04-07-dCP5OakqnSI",
+      "source": "videos/2025-04-07-dCP5OakqnSI.md"
+    },
+    {
       "title": "Plan Designer",
       "url": "https://www.youtube.com/watch?v=O0gB2KKBUyg",
       "date": "2025-03-09",
       "summary": "🚀 Plan Designer de Power Platform: ¡La Nueva Herramienta para Crear Aplicaciones Sin Código! 🔥 ¿Sabías que ahora puedes diseñar procesos de negocio sin escribir código en Power Platform? En este video, exploramos el Plan Designer, la herramienta que te permite estructurar y automatizar flujos de trabajo de manera visual y sencilla dentro de Dataverse.",
       "slug": "2025-03-09-O0gB2KKBUyg",
       "source": "videos/2025-03-09-O0gB2KKBUyg.md"
+    },
+    {
+      "title": "Agentes Capitulo 3",
+      "url": "https://www.youtube.com/watch?v=bEAVVFca1AU",
+      "date": "2025-02-05",
+      "summary": "La tercera forma de crear agentes dentro de Sharepoint",
+      "slug": "2025-02-05-bEAVVFca1AU",
+      "source": "videos/2025-02-05-bEAVVFca1AU.md"
     },
     {
       "title": "Agentes Capitulo1",
