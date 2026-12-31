@@ -195,7 +195,29 @@ h3 { font-weight: 700; }
 .section-head { max-width: 68ch; margin-bottom: 2.5rem; }
 .section-head h2 { font-size: clamp(2rem, 3.7vw, 3.2rem); }
 .section-head p, .card p { color: var(--color-graphite); }
-.blog-submit { margin: 0 0 1.5rem; }
+.blog-submission { border: 1px solid var(--color-pencil); margin: 0 0 2rem; }
+.blog-submission summary {
+  color: var(--color-ink);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 1rem 1.25rem;
+}
+.blog-submission[open] summary { border-bottom: 1px solid var(--color-pencil); }
+.blog-form { display: grid; gap: 1rem; max-width: 46rem; padding: 1.5rem; }
+.blog-form p { margin: 0; }
+.blog-form .field { margin: 0; }
+.blog-form input, .blog-form textarea {
+  background: var(--color-ivory);
+  border: 1px solid var(--color-graphite);
+  border-radius: 0;
+  color: var(--color-ink);
+  font: inherit;
+  padding: .7rem .8rem;
+  width: 100%;
+}
+.blog-form button { justify-self: start; }
+.blog-form button:disabled { background: var(--color-paper); border-color: var(--color-graphite); color: var(--color-graphite); cursor: not-allowed; }
+.blog-form a { color: var(--color-red-dark); }
 .grid { gap: 1rem; }
 .card, .category-card {
   background: var(--color-ivory);

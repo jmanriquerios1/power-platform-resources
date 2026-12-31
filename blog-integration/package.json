@@ -1,0 +1,19 @@
+{
+  "name": "jonathan-blog-integration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "function.js",
+  "scripts": {
+    "build": "esbuild browser.js --bundle --minify --outfile=../assets/js/blog-form.js && esbuild redirect.js --bundle --minify --outfile=../assets/js/blog-auth-redirect.js",
+    "test": "node --test *.test.js"
+  },
+  "dependencies": {
+    "@azure/functions": "4.17.1",
+    "@azure/msal-browser": "5.32.0",
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}
