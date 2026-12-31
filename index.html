@@ -265,6 +265,7 @@
         .footer-wrap { grid-template-columns: 1fr; }
       }
     </style>
+    <link rel="stylesheet" href="assets/css/brand.css">
   </head>
 
   <body>
@@ -310,6 +311,12 @@
               <a class="btn btn-secondary" href="#blog">Ver blog</a>
             </div>
           </article>
+
+          <div class="hero-identity">
+            <img class="hero-portrait" src="assets/images/jonathan-manrique.png" alt="Jonathan Manrique" width="300" height="300" />
+            <p class="brand-signature">Jonathan Manrique</p>
+            <p class="credential">Microsoft MVP · Business Applications</p>
+          </div>
 
           <aside class="panel quick-search" aria-labelledby="search-title">
             <h2 id="search-title" style="margin:.2rem 0 1rem; font-size:1.1rem;">Búsqueda rápida</h2>
@@ -364,12 +371,12 @@
             <p>Arquitectura clara por áreas para encontrar más rápido lo que necesitas.</p>
           </header>
           <div class="grid grid-3">
-            <article class="card"><h3>PCF Controls</h3><p>Controles reutilizables para experiencias ricas en Model-driven y Canvas apps.</p></article>
-            <article class="card"><h3>Code Apps</h3><p>Aplicaciones y aceleradores con enfoque práctico y escalable.</p></article>
-            <article class="card"><h3>Power Pages SPA</h3><p>Patrones frontend para portales modernos integrados con Dataverse.</p></article>
-            <article class="card"><h3>Dataverse Plugins</h3><p>Automatización de reglas de negocio con C# y buenas prácticas ALM.</p></article>
-            <article class="card"><h3>Components</h3><p>Bloques listos para mejorar UX, productividad y estandarización.</p></article>
-            <article class="card"><h3>Architecture</h3><p>Decisiones de diseño para soluciones sostenibles en producción.</p></article>
+            <article class="card"><span class="category-number" aria-hidden="true">01</span><h3>PCF Controls</h3><p>Controles reutilizables para experiencias ricas en Model-driven y Canvas apps.</p></article>
+            <article class="card"><span class="category-number" aria-hidden="true">02</span><h3>Code Apps</h3><p>Aplicaciones y aceleradores con enfoque práctico y escalable.</p></article>
+            <article class="card"><span class="category-number" aria-hidden="true">03</span><h3>Power Pages SPA</h3><p>Patrones frontend para portales modernos integrados con Dataverse.</p></article>
+            <article class="card"><span class="category-number" aria-hidden="true">04</span><h3>Dataverse Plugins</h3><p>Automatización de reglas de negocio con C# y buenas prácticas ALM.</p></article>
+            <article class="card"><span class="category-number" aria-hidden="true">05</span><h3>Components</h3><p>Bloques listos para mejorar UX, productividad y estandarización.</p></article>
+            <article class="card"><span class="category-number" aria-hidden="true">06</span><h3>Architecture</h3><p>Decisiones de diseño para soluciones sostenibles en producción.</p></article>
           </div>
         </div>
       </section>
@@ -406,9 +413,7 @@
 
       <section class="section" id="about">
         <div class="container">
-          <header class="section-head">
-        
-<section class="about-section" id="about">
+<div class="about-section">
     <div class="about-content">
 
         <p class="eyebrow">About</p>
@@ -479,10 +484,7 @@
         <p class="about-signature">Jonathan Manrique</p>
 
     </div>
-</section>
-
-
-          </header>
+</div>
         </div>
       </section>
     </main>
@@ -491,8 +493,10 @@
       <div class="container footer-wrap">
         <section>
           <h3>Jonathan Manrique Ríos</h3>
+          <p class="brand-signature">Jonathan Manrique</p>
           <p>Power Platform Architect · Community Speaker</p>
           <p>"Ideas que funcionan en producción, no en demos"</p>
+          <p class="footer-hashtag">#YoTambiénPiensoEnColores</p>
         </section>
         <section>
           <h4>Navegación</h4>

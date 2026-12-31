@@ -124,6 +124,13 @@ Open:
 http://localhost:8000
 ```
 
+### Brand assets
+
+The site-wide visual tokens and styles are in `assets/css/brand.css`. The
+Satisfy signature font is bundled in `assets/fonts/` with its Apache 2.0
+license. The home hero uses the portrait at
+`assets/images/jonathan-manrique.png`.
+
 ## GitHub Pages
 
 Deployment is handled automatically through GitHub Pages.
