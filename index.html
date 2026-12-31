@@ -388,9 +388,32 @@
             <h2>Entradas de Blog</h2>
             <p>Insights, aprendizajes y guías accionables para makers, devs y arquitectos.</p>
           </header>
-          <p class="blog-submit">
-            <a class="btn btn-secondary" href="https://github.com/jmanriquerios1/power-platform-resources/issues/new?template=linkedin-article.yml" target="_blank" rel="noopener noreferrer">Proponer un artículo</a>
-          </p>
+          <details class="blog-submission">
+            <summary>Proponer un artículo</summary>
+            <form id="blogProposalForm" class="blog-form">
+              <p>Completa los datos e inicia sesión con tu cuenta Microsoft. Se preparará una propuesta para revisar antes de publicarla.</p>
+              <p>El repositorio y las propuestas son públicos. No incluyas información privada.</p>
+              <div class="field">
+                <label for="blogProposalTitle">Título del artículo</label>
+                <input id="blogProposalTitle" name="title" type="text" minlength="5" maxlength="150" required />
+              </div>
+              <div class="field">
+                <label for="blogProposalUrl">Enlace de LinkedIn</label>
+                <input id="blogProposalUrl" name="url" type="url" placeholder="https://www.linkedin.com/pulse/..." required />
+              </div>
+              <div class="field">
+                <label for="blogProposalDate">Fecha de publicación</label>
+                <input id="blogProposalDate" name="date" type="date" required />
+              </div>
+              <div class="field">
+                <label for="blogProposalSummary">Resumen</label>
+                <textarea id="blogProposalSummary" name="summary" rows="4" minlength="20" maxlength="600" required></textarea>
+              </div>
+              <button id="blogProposalSubmit" class="btn btn-primary" type="submit" disabled>Enviar propuesta</button>
+              <p id="blogProposalStatus" role="status" aria-live="polite">Cargando el formulario…</p>
+              <p><a href="https://github.com/jmanriquerios1/power-platform-resources/issues/new?template=linkedin-article.yml" target="_blank" rel="noopener noreferrer">Usar el formulario de GitHub</a></p>
+            </form>
+          </details>
           <div id="blogStatus" aria-live="polite"></div>
           <div class="grid grid-3" id="blogGrid"></div>
           <p style="margin-top:.9rem;">
@@ -752,5 +775,7 @@
       renderResources(resources);
       loadContentIndex();
     </script>
+    <script src="assets/js/blog-form-config.js"></script>
+    <script src="assets/js/blog-form.js" defer></script>
   </body>
 </html>

@@ -133,11 +133,11 @@ license. The home hero uses the portrait at
 
 ### Proponer un artículo de LinkedIn
 
-Use the [LinkedIn article form](https://github.com/jmanriquerios1/power-platform-resources/issues/new?template=linkedin-article.yml)
-in the Blog section or on GitHub. It validates the public LinkedIn URL, title,
-publication date and summary, then opens a pull request for review. The article
-is added to the site only after that pull request is merged. Form submissions
-are public because this repository is public.
+The Blog section has a form that can be configured to submit through Azure
+Functions with Microsoft Entra sign-in. Setup, Cloud Shell provisioning and
+security requirements are documented in [`blog-integration/README.md`](blog-integration/README.md).
+Until it is configured, use the [GitHub article form](https://github.com/jmanriquerios1/power-platform-resources/issues/new?template=linkedin-article.yml).
+Proposals are public and are published only after their pull request is merged.
 
 ## GitHub Pages
 
