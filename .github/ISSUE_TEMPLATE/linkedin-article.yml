@@ -1,0 +1,43 @@
+name: Proponer un artículo de LinkedIn
+description: Añade un artículo a la sección Blog de la web.
+title: "[Blog] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Completa los datos del artículo. Se preparará una pull request para revisar; no se publicará hasta que se apruebe y se integre.
+
+        Este repositorio y las propuestas son públicos. No incluyas información privada.
+  - type: input
+    id: article_title
+    attributes:
+      label: Título del artículo
+      description: El título tal como quieres que aparezca en la web.
+      placeholder: El mejor prompt es un buen requerimiento
+    validations:
+      required: true
+  - type: input
+    id: article_url
+    attributes:
+      label: Enlace de LinkedIn
+      description: Pega el enlace público directo al artículo o publicación.
+      placeholder: https://www.linkedin.com/pulse/...
+    validations:
+      required: true
+  - type: input
+    id: article_date
+    attributes:
+      label: Fecha de publicación
+      description: Usa el formato AAAA-MM-DD.
+      placeholder: "2026-08-18"
+    validations:
+      required: true
+  - type: textarea
+    id: article_summary
+    attributes:
+      label: Resumen
+      description: Una descripción breve para la tarjeta del artículo en la web.
+      placeholder: Resume aquí la idea principal del artículo.
+      render: markdown
+    validations:
+      required: true

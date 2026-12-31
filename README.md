@@ -131,6 +131,14 @@ Satisfy signature font is bundled in `assets/fonts/` with its Apache 2.0
 license. The home hero uses the portrait at
 `assets/images/jonathan-manrique.png`.
 
+### Proponer un artículo de LinkedIn
+
+Use the [LinkedIn article form](https://github.com/jmanriquerios1/power-platform-resources/issues/new?template=linkedin-article.yml)
+in the Blog section or on GitHub. It validates the public LinkedIn URL, title,
+publication date and summary, then opens a pull request for review. The article
+is added to the site only after that pull request is merged. Form submissions
+are public because this repository is public.
+
 ## GitHub Pages
 
 Deployment is handled automatically through GitHub Pages.
