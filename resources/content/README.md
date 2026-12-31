@@ -33,7 +33,7 @@ Reglas:
 
 ## Flujo
 
-1. **Blog (LinkedIn u otras fuentes):** agregar manualmente un `.md` por artículo en `resources/content/blog/`.
+1. **Blog (LinkedIn u otras fuentes):** propone artículos mediante el formulario [Proponer un artículo](https://github.com/jmanriquerios1/power-platform-resources/issues/new?template=linkedin-article.yml). La automatización valida los datos y abre una pull request para revisión; el artículo solo se publica al integrar esa propuesta. También se puede agregar manualmente un `.md` por artículo en `resources/content/blog/`.
 2. **Videos (YouTube):** ejecutar `node scripts/import-youtube-rss.js` para crear/actualizar entradas en `resources/content/videos/`.
 3. **Índice:** ejecutar `node scripts/build-content-index.js` para regenerar `resources/content/index.json`.
 4. **Home:** `index.html` consume `resources/content/index.json` y muestra resultados ordenados por fecha.
@@ -79,4 +79,6 @@ node scripts/build-content-index.js
 ## Limitaciones conocidas
 
 - LinkedIn no ofrece un feed público estable equivalente al RSS de YouTube para ingesta automática sin autenticación.
+- El formulario solo admite enlaces HTTPS directos a artículos o publicaciones públicas de LinkedIn. Los títulos, fechas, resúmenes y enlaces enviados en Issues son públicos.
+- Si GitHub deja la primera ejecución del workflow pendiente de aprobación, el administrador del repositorio debe aprobarla. La configuración de Actions debe permitir al `GITHUB_TOKEN` escribir contenido, incidencias y pull requests.
 - En entornos sin conectividad externa, la sincronización puede no completar el backfill; en ese caso el workflow programado seguirá intentando y completará la carga cuando la conectividad esté disponible.

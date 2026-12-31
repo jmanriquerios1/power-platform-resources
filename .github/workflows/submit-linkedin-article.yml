@@ -1,0 +1,93 @@
+name: Prepare LinkedIn article proposal
+
+on:
+  issues:
+    types:
+      - opened
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: linkedin-article-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-proposal:
+    if: contains(github.event.issue.body, '### Título del artículo') && contains(github.event.issue.body, '### Enlace de LinkedIn') && contains(github.event.issue.body, '### Fecha de publicación') && contains(github.event.issue.body, '### Resumen')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Create or resume the proposal branch
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          branch="blog-submission-${ISSUE_NUMBER}"
+          if git ls-remote --exit-code origin "refs/heads/${branch}" >/dev/null 2>&1; then
+            git fetch origin "refs/heads/${branch}:refs/remotes/origin/${branch}"
+            git switch --track "origin/${branch}"
+            echo "ALLOW_EXISTING_BLOG_FILE=true" >> "$GITHUB_ENV"
+          else
+            git switch -c "$branch"
+          fi
+
+      - name: Prepare and validate the article
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: node scripts/prepare-blog-submission.js
+
+      - name: Build the content index
+        run: node scripts/build-content-index.js
+
+      - name: Create a review branch and pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          branch="blog-submission-${ISSUE_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- resources/content/blog resources/content/index.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add proposed LinkedIn article #${ISSUE_NUMBER}"
+          fi
+          git push --set-upstream origin "$branch"
+          issue_url="${REPOSITORY_URL}/issues/${ISSUE_NUMBER}"
+          pr_url="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json url --jq '.[0].url // ""')"
+          if [ -z "$pr_url" ]; then
+            pr_url="$(gh pr create \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --head "$branch" \
+              --title "Propuesta de artículo #${ISSUE_NUMBER}" \
+              --body "Revisa los datos del artículo propuesto en ${issue_url}. Esta propuesta no se publica hasta integrar esta pull request.")"
+          else
+            gh pr comment "$pr_url" \
+              --repo "$GITHUB_REPOSITORY" \
+              --body "La propuesta se ha actualizado con los datos del formulario."
+          fi
+          gh issue comment "$ISSUE_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --body "La pull request para revisar la propuesta está lista: ${pr_url}"
+
+      - name: Explain validation or automation failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --body "No he podido preparar la propuesta automáticamente. Revisa que el enlace sea público y de LinkedIn, que la fecha use AAAA-MM-DD y que todos los campos estén completos. Si los datos son correctos, puede que las automatizaciones del repositorio necesiten aprobación del administrador."

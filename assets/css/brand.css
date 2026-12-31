@@ -195,6 +195,7 @@ h3 { font-weight: 700; }
 .section-head { max-width: 68ch; margin-bottom: 2.5rem; }
 .section-head h2 { font-size: clamp(2rem, 3.7vw, 3.2rem); }
 .section-head p, .card p { color: var(--color-graphite); }
+.blog-submit { margin: 0 0 1.5rem; }
 .grid { gap: 1rem; }
 .card, .category-card {
   background: var(--color-ivory);
